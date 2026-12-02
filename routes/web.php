@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RekomendasiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
 Route::get('/home', function () {
     return view('home');
 });
+
+Route::get('/rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');
+Route::post('/rekomendasi/proses', [RekomendasiController::class, 'proses'])->name('rekomendasi.proses');
